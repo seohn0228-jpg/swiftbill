@@ -88,7 +88,7 @@ img{max-width:100%}
 .app-switch a:hover{color:var(--ink)}
 .app-switch a[aria-current="page"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 @media (max-width:560px){.brand-name{display:none}}
-@media (max-width:480px){#statusPill{display:none}}
+@media (max-width:660px){#statusPill{display:none}}
 @media (max-width:379px){.app-switch a{padding:0 7px;font-size:12px}}
 .header-right{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:0}
 
@@ -121,7 +121,7 @@ img{max-width:100%}
 .layout{
   display:grid;gap:22px;
   grid-template-columns:minmax(0,1fr) 588px;
-  grid-template-areas:"toolbar preview" "editor preview" "foot foot";
+  grid-template-areas:"toolbar preview" "editor preview";
   align-items:start;
 }
 
@@ -341,7 +341,7 @@ input[type=date]{min-height:42px}
 .mobile-bar .btn{flex:none}
 
 .app-foot{
-  grid-area:foot;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  max-width:1380px;margin:0 auto;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;
   flex-wrap:wrap;padding:26px 4px 0;color:var(--faint);font-size:12px;
 }
 .reset-btn{background:none;border:0;padding:0;color:#aab1bf;font-size:11.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -546,6 +546,8 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
 .sheet[data-paper="letter"]{width:816px;min-height:1056px}
 .view-tabs{display:none}
 .zoom-btn{display:none}
+.autosave-note{color:#027a48}
+.autosave-note span{font-weight:800}
 .trust-row{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:10px 0 2px;font-size:12px;color:var(--muted)}
 .trust-row span::before{content:"✓ ";color:#12b76a;font-weight:700}
 .foot-links{display:flex;gap:14px;flex-wrap:wrap}
@@ -557,7 +559,7 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
   .layout{grid-template-columns:minmax(0,1fr) 520px}
 }
 @media (max-width:1079px){
-  .layout{grid-template-columns:1fr;grid-template-areas:"toolbar" "editor" "preview" "foot";gap:14px}
+  .layout{grid-template-columns:1fr;grid-template-areas:"toolbar" "editor" "preview";gap:14px}
   .preview-panel{position:static}
   .preview-stage{max-height:none;overflow:visible;padding:12px}
   .panel-foot{display:none}
@@ -678,7 +680,7 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
     </span>
     <nav class="app-switch" aria-label="Switch app"><a href="../swiftbill/" aria-current="page">Invoices</a><a href="../swiftreceipt/">Receipts</a></nav>
     <div class="header-right">
-      <span class="pill" id="statusPill">3 free exports left</span>
+      <span class="pill" id="statusPill">3/3 free exports this month</span>
       <button type="button" class="btn btn-primary btn-sm" id="unlockBtn"><span class="unlock-long">Unlock Pro — $9</span><span class="unlock-short">Pro — $9</span></button>
     </div>
   </div>
@@ -974,7 +976,7 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
         <span class="spacer"></span>
         <button type="button" class="btn btn-ghost" id="saveBtn">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
-          Save
+          Save <span class="pro-tag js-pro-tag">PRO</span>
         </button>
         <button type="button" class="btn btn-primary btn-export" id="exportBtn">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
@@ -982,12 +984,14 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
         </button>
       </div>
       <p class="export-hint" id="exportHint">Export opens your print window — choose <b>Save as PDF</b> as the printer.</p>
+      <p class="export-hint autosave-note"><span aria-hidden="true">✓</span> Your draft auto-saves in this browser as you type.</p>
       <div class="preview-stage" id="stage">
         <div class="sheet" id="sheet" data-tpl="classic" style="--accent:#4f46e5"></div>
       </div>
     </aside>
 
-    <footer class="app-foot">
+  </div>
+  <footer class="app-foot">
       <span>SwiftBill — simple invoicing for freelancers worldwide. Your data stays in this browser.</span>
       <nav class="foot-links" aria-label="Legal">
         <a href="privacy.html">Privacy</a>
@@ -996,7 +1000,6 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
         <a href="mailto:swiftbill26@gmail.com" class="js-contact">Contact</a>
       </nav>
     </footer>
-  </div>
 </main>
 
 <!-- mobile action bar -->
@@ -1005,7 +1008,7 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
     <span id="mbTotalLabel">Total due</span>
     <b id="mbTotal">$0.00</b>
   </div>
-  <button type="button" class="btn btn-ghost btn-sm" id="mbSave" aria-label="Save invoice">Save</button>
+  <button type="button" class="btn btn-ghost btn-sm" id="mbSave" aria-label="Save invoice (Pro)">Save <span class="pro-tag js-pro-tag">PRO</span></button>
   <button type="button" class="btn btn-primary" id="mbExport">Export PDF</button>
 </div>
 
@@ -1028,7 +1031,7 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
     <span class="launch-tag">Launch price · 40% off</span>
     <div class="price-row"><span class="price">$9</span><span class="price-note">one-time · no subscription</span></div>
     <a class="btn btn-primary btn-block" id="checkoutBtn" target="_blank" rel="noopener">Get Pro — $9</a>
-    <div class="trust-row"><span>One-time payment</span><span>No subscription</span><span>No account</span><span>Lifetime access to this version</span></div>
+    <div class="trust-row"><span>One-time payment</span><span>No subscription</span><span>No account</span><span>Lifetime access to this version</span><span>7-day full refund</span></div>
     <p class="tiny">Secure checkout via Gumroad · Your license key is emailed right after purchase.</p>
     <p class="tiny kit-offer">Need receipts too? <a href="https://swiftbill4.gumroad.com/l/kit" target="_blank" rel="noopener">Get SwiftBill + SwiftReceipt for $14</a> — one key unlocks both.</p>
     <div class="code-block">
@@ -1087,7 +1090,10 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
   const RECHECK_MS = 10 * 60 * 1000;                    /* re-check a Gumroad key at most every 10 min (on each visit) */
   const OFFLINE_GRACE_MS = 30 * 24 * 60 * 60 * 1000;    /* keep Pro offline for up to 30 days after the last successful check */
   const VERIFY_TIMEOUT_MS = 12000;
-  const FREE_RETRY_MS = 30 * 60 * 1000; /* same document can be re-exported for 30 min (e.g. print window was cancelled) */
+  /* A free export is counted once per document per month: exporting the same document again (for example after
+     closing the print window without saving) never uses another one. Browsers don't tell a page whether the
+     print window was saved or cancelled, so this is how "cancel doesn't count" works. */
+  const MAX_FREE_KEYS = 60;
 
   const K_FLAGS = 'swiftbill.flags.v1';
   const K_PROFILE = 'swiftbill.profile.v1';
@@ -1235,7 +1241,7 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
   let flags = Object.assign({ pro: false, month: '', used: 0, lastKey: '', lastAt: 0, license: '', src: '', checkedAt: 0 }, load(K_FLAGS, {}));
   delete flags.admin; delete flags.freeExportUsed; delete flags.freeKey; delete flags.freeAt;
   const monthKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
-  function rollMonth() { if (flags.month !== monthKey()) { flags.month = monthKey(); flags.used = 0; } }
+  function rollMonth() { if (flags.month !== monthKey()) { flags.month = monthKey(); flags.used = 0; flags.keys = []; } if (!Array.isArray(flags.keys)) flags.keys = []; }
   rollMonth();
   const freeLeft = () => Math.max(0, FREE_PER_MONTH - (flags.used || 0));
   let profile = Object.assign(sampleProfile(), load(K_PROFILE, {}));
@@ -1518,8 +1524,9 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
     else {
       rollMonth();
       const left = freeLeft();
-      if (!left) { pill.textContent = 'Free exports used this month'; pill.className = 'pill pill-warn'; }
-      else { pill.textContent = left + ' free export' + (left === 1 ? '' : 's') + ' left'; pill.className = 'pill'; }
+      if (!left) { pill.textContent = '0/' + FREE_PER_MONTH + ' free this month'; pill.className = 'pill pill-warn'; }
+      else { pill.textContent = left + '/' + FREE_PER_MONTH + ' free exports this month'; pill.className = 'pill'; }
+      pill.title = 'Free plan: ' + FREE_PER_MONTH + ' PDF exports a month, reset on the 1st. Exporting the same document again is free.';
     }
 
     $('#unlockBtn').hidden = isPro();
@@ -1715,7 +1722,14 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
 
     // new
     $('#newBtn').addEventListener('click', () => {
-      if (!confirm('Start a new document? The current details will be cleared. Your business details are kept.')) return;
+      const cur = String(docState.number || '').trim() || (isQuote() ? 'this quote' : 'this invoice');
+      const hasContent = !!(String(docState.clientName || '').trim() || (docState.items || []).some(it => pos(it.rate) > 0 || String(it.desc || '').trim()));
+      if (isPro()) {
+        if (hasContent) saveCurrent(true);                         /* Pro: keep the current one in Saved */
+      } else if (hasContent) {
+        const msg = 'Start a new ' + (isQuote() ? 'quote' : 'invoice') + '?\n\n' + cur + ' will be cleared and can\'t be reopened. Export it as a PDF first if you need it.\n\nPro keeps every invoice in Saved so you can reopen it later.';
+        if (!confirm(msg)) return;
+      }
       const keepProfile = true;
       const fresh = sampleDoc();
       fresh.type = docState.type;
@@ -1728,8 +1742,8 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
       fresh.template = docState.template; fresh.accent = docState.accent;
       docState = fresh;
       if (!keepProfile) profile = sampleProfile();
-      renderItems(); syncEditor(); renderSheet(); persistAll();
-      toast('New document started.');
+      renderItems(); syncEditor(); renderSheet(); persistAll(); updateChrome();
+      toast(isPro() && hasContent ? cur + ' is in Saved. New document started.' : 'New document started.');
     });
 
     // toolbar export / mobile
@@ -1813,7 +1827,10 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
   function docKey() {
     const d = clone(docState); delete d.template; delete d.accent;
     const pf = { name: profile.name, email: profile.email, address: profile.address, taxId: profile.taxId };
-    return JSON.stringify([d, pf]);
+    const t = JSON.stringify([d, pf]);
+    let h = 5381;
+    for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+    return h.toString(36) + '.' + t.length;
   }
   function track(path) {
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: path, event: true }); } catch (e) {}
@@ -1822,22 +1839,23 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
     if (isPro()) { doPrint(); track('export-pro'); return; }
     rollMonth();
     const key = docKey();
-    if (flags.used > 0 && flags.lastKey === key && Date.now() - (flags.lastAt || 0) < FREE_RETRY_MS) {
-      doPrint(); return; /* same document again (print window was closed) — doesn't count */
+    if (flags.keys.indexOf(key) !== -1) {
+      doPrint(); track('export-free-repeat');                    /* same document again this month — doesn't count */
+      setTimeout(() => toast('Same document as before — this export is free.'), 600);
+      return;
     }
     if (freeLeft() > 0) {
       flags.used = (flags.used || 0) + 1;
-      flags.lastKey = key;
-      flags.lastAt = Date.now();
+      flags.keys = flags.keys.concat(key).slice(-MAX_FREE_KEYS);
       save(K_FLAGS, flags);
       updateChrome();
       renderSheet();
       doPrint();
       track('export-free');
       const left = freeLeft();
-      setTimeout(() => toast(left
-        ? left + ' free export' + (left === 1 ? '' : 's') + ' left this month. Closed the print window? Export the same document again within 30 min — it won\'t count.'
-        : 'That was your last free export this month. Closed the print window? Export the same document again within 30 min.'), 600);
+      setTimeout(() => toast((left
+        ? left + '/' + FREE_PER_MONTH + ' free exports left this month.'
+        : 'That was your last free export this month — they reset on the 1st.') + ' Closed the print window? Exporting this same document again is free.'), 600);
     } else {
       track('limit-hit');
       openPro('limit');
@@ -1849,7 +1867,8 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
     const c = (d.clientName || '').trim();
     return (c || 'Untitled') + (d.number ? ' · ' + d.number : '');
   }
-  function saveCurrent() {
+  function saveCurrent(silent) {
+    if (silent !== true) silent = false;
     if (!isPro()) { openPro('saved'); return; }
     const c = calc();
     const num = String(docState.number || '').trim();
@@ -1862,7 +1881,7 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
     if (!save(K_HIST, savedDocs)) { savedDocs = before; toast('Couldn’t save — this browser is out of storage space.'); return; }
     renderHistory();
     updateChrome();
-    toast(prev ? 'Updated saved ' + (num || 'document') + '.' : (dropped ? 'Saved. The oldest saved invoice was removed (limit ' + MAX_SAVED + ').' : 'Saved to this device.'));
+    if (!silent) toast(prev ? 'Updated saved ' + (num || 'document') + '.' : (dropped ? 'Saved. The oldest saved invoice was removed (limit ' + MAX_SAVED + ').' : 'Saved to this device.'));
   }
   function renderHistory() {
     const box = $('#histList');
@@ -2018,10 +2037,10 @@ select{min-width:0;max-width:100%;text-overflow:ellipsis}
   let lastFocus = null;
   const REASONS = {
     upgrade: 'Unlock the full studio — no subscription, no account.',
-    limit: "You've used this month's 3 free exports. Pro gives you unlimited exports without the credit, plus everything below.",
+    limit: "You've used this month's 3 free exports — they reset on the 1st. Pro gives you unlimited exports without the credit, plus everything below.",
     templates: 'Custom templates are part of Pro. Switch between three layouts made for real client work.',
     design: 'Logo, signature and accent colours are part of Pro.',
-    saved: 'Saving and reopening invoices is part of Pro.'
+    saved: 'Your current draft is safe — it auto-saves in this browser. Keeping a list of past invoices to reopen, duplicate and back up is part of Pro.'
   };
   function openPro(reason) {
     track('pro-window-' + (REASONS[reason] ? reason : 'open'));
